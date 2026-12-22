@@ -28,7 +28,6 @@ section.section
   .container
     .section-head
       h2.title-lg So funktioniert's
-      p.text-muted In drei Schritten von der Idee zum eigenen Workshop-Platz.
     .grid.grid--sm-3
       .panel.step(v-for="(step, index) in steps" :key="step.title")
         span.icon-circle.icon-circle--primary.step__icon

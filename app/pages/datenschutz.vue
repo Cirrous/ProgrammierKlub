@@ -3,14 +3,10 @@ section.section
   .container.container--sm
     h1.title-xl.legal-title Datenschutzerklärung
 
-    .alert.alert--warning.legal-alert(role="alert")
-      AppIcon(name="triangle-alert")
-      p.alert__title Vor Veröffentlichung anpassen
-      p.alert__description
-        | Dieser Text ist eine Vorlage und enthält Platzhalter (
-        code [PLATZHALTER]
-        | ), z. B. für den genauen Hosting-Anbieter. Lasst die Erklärung vor Veröffentlichung
-        | von einer Rechtsberatung prüfen und an eure tatsächliche Datenverarbeitung anpassen.
+    UnderConstruction.legal-alert(title="Hier wird noch gebaut")
+      | Daten schützen kann Christian – den Text dazu zu schreiben dauert noch einen Moment.
+      | Die Erklärung kompiliert gerade noch. Unten steht schon eine Vorlage, die er noch
+      | prüft und vervollständigt.
 
     .legal
       div

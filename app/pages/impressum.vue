@@ -3,14 +3,10 @@ section.section
   .container.container--sm
     h1.title-xl.legal-title Impressum
 
-    .alert.alert--warning.legal-alert(role="alert")
-      AppIcon(name="triangle-alert")
-      p.alert__title Vor Veröffentlichung ausfüllen
-      p.alert__description
-        | Diese Seite enthält Platzhalter (
-        code [PLATZHALTER]
-        | ) für Angaben, die vor Veröffentlichung durch die echten Vereins-/Unternehmensdaten
-        | ersetzt werden müssen. Lasst den Text im Zweifel von einer Rechtsberatung prüfen.
+    UnderConstruction.legal-alert(title="Christian ist dran!")
+      | Das Impressum steht ganz oben auf Christians To-do-Liste – gleich nach dem nächsten
+      | Level auf seinem Anbernic. Bis dahin stehen unten noch Platzhalter, die er bald durch
+      | die echten Angaben ersetzt.
 
     .legal
       div
