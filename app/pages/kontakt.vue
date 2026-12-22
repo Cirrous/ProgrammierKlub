@@ -19,8 +19,10 @@ section.section
             AppIcon.text-primary(name="map-pin")
             | Wo findet ihr uns?
           p.text-sm.text-muted
-            | Die genauen Veranstaltungsorte stehen jeweils direkt beim Workshop-Termin in
-            | unserem Pretix-Ticketshop.
+            | Alle Orte mit Adresse und Anreise findet ihr unter
+            |
+            NuxtLink.underline(to="/orte") Veranstaltungsorte
+            | . Wo ein Termin genau stattfindet, steht beim Workshop in unserem Pretix-Ticketshop.
 
       .panel.contact__form
         ContactForm

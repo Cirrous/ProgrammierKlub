@@ -25,6 +25,20 @@
   }
 }
 
+/* Nur ab lg (1024px) sichtbar */
+@media (max-width: 1023.98px) {
+  .show-lg {
+    display: none !important;
+  }
+}
+
+/* Ab lg (1024px) ausgeblendet */
+@media (min-width: 1024px) {
+  .hide-lg {
+    display: none !important;
+  }
+}
+
 .app-icon {
   width: 1rem;
   height: 1rem;

@@ -3,14 +3,14 @@ header.site-header
   .container.site-header__inner
     Logo
 
-    nav.site-header__nav.show-md(aria-label="Hauptnavigation")
+    nav.site-header__nav.show-lg(aria-label="Hauptnavigation")
       NuxtLink.nav-link(v-for="link in mainNav" :key="link.href" :to="link.href") {{ link.label }}
 
-    NuxtLink.btn.show-md(to="/workshops#tickets")
+    NuxtLink.btn.show-lg(to="/workshops#tickets")
       AppIcon(name="ticket")
       | Tickets sichern
 
-    button.btn.btn--outline.btn--icon.hide-md(
+    button.btn.btn--outline.btn--icon.hide-lg(
       type="button"
       aria-label="Menü öffnen"
       aria-haspopup="dialog"

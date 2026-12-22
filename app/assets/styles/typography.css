@@ -8,9 +8,22 @@
   text-wrap: balance;
 }
 
+/* Lange deutsche Wörter auf schmalen Bildschirmen trennen statt abschneiden */
+.title-xl,
+.title-lg {
+  overflow-wrap: break-word;
+  hyphens: auto;
+}
+
 .title-xl {
-  font-size: 2.25rem;
+  font-size: 2rem;
   line-height: 1.15;
+}
+
+@media (min-width: 400px) {
+  .title-xl {
+    font-size: 2.25rem;
+  }
 }
 
 .title-lg {

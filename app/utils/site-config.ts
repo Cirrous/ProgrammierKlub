@@ -27,6 +27,7 @@ export type NavLink = { href: string; label: string };
 export const mainNav: NavLink[] = [
   { href: "/", label: "Startseite" },
   { href: "/workshops", label: "Workshops" },
+  { href: "/orte", label: "Orte" },
   { href: "/ueber-uns", label: "Über uns" },
   { href: "/kontakt", label: "Kontakt" },
 ];
