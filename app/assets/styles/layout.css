@@ -78,6 +78,10 @@
 }
 
 @media (min-width: 1024px) {
+  .grid--lg-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
   .grid--lg-4 {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }

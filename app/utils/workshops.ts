@@ -13,7 +13,13 @@ export type Workshop = {
   summary: string;
   description: string;
   highlights: string[];
+  /** Themen-Schlagwörter, als Pills auf der Karte angezeigt */
+  tags: string[];
   icon: "blocks" | "code" | "globe" | "cpu";
+  /** Farbe der Bildfläche, solange kein Foto da ist */
+  color: "primary" | "secondary" | "accent";
+  /** Optionales Foto: Bild in assets/workshops/ ablegen, oben importieren und hier eintragen */
+  image?: string;
 };
 
 export const workshops: Workshop[] = [
@@ -32,7 +38,9 @@ export const workshops: Workshop[] = [
       "Eigenes Spiel zum Mitnehmen (als Link)",
       "Grundlagen: Schleifen, Bedingungen, Variablen",
     ],
+    tags: ["scratch", "spiele", "animation"],
     icon: "blocks",
+    color: "primary",
   },
   {
     slug: "python-einsteiger",
@@ -49,7 +57,9 @@ export const workshops: Workshop[] = [
       "Vorkenntnisse aus Scratch hilfreich, aber kein Muss",
       "Laptops werden gestellt",
     ],
+    tags: ["python", "quiz", "rechner"],
     icon: "code",
+    color: "secondary",
   },
   {
     slug: "webentwicklung",
@@ -66,7 +76,9 @@ export const workshops: Workshop[] = [
       "Grundlagen von HTML, CSS und JavaScript",
       "Für Teilnehmende mit erster Programmiererfahrung",
     ],
+    tags: ["html", "css", "javascript"],
     icon: "globe",
+    color: "accent",
   },
   {
     slug: "robotik-microcontroller",
@@ -83,6 +95,8 @@ export const workshops: Workshop[] = [
       "Grundlagen in C-ähnlicher Syntax",
       "Ideal nach einem Scratch- oder Python-Workshop",
     ],
+    tags: ["micro:bit", "arduino", "sensoren"],
     icon: "cpu",
+    color: "primary",
   },
 ];

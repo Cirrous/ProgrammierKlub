@@ -5,7 +5,7 @@ PageHero(title="Unsere Workshops")
 
 section.section
   .container
-    .grid.grid--sm-2
+    .grid.grid--sm-2.grid--lg-3
       WorkshopCard(v-for="workshop in workshops" :key="workshop.slug" :workshop="workshop" detailed)
 
 section#tickets.section.section--secondary.tickets

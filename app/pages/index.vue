@@ -22,12 +22,19 @@ section.section--muted
           AppIcon(name="arrow-right")
 
     .hero__image
-      img(
-        src="@/assets/logos/Maskottchen.jpeg"
-        alt="ProgrammierKlub-Maskottchen tippt fröhlich am Laptop"
-        width="1136"
-        height="1135"
-      )
+      .hero__frame
+        img.hero__logo--light(
+          src="@/assets/logos/Logo.png"
+          alt="ProgrammierKlub-Maskottchen tippt fröhlich am Laptop"
+          width="1162"
+          height="1158"
+        )
+        img.hero__logo--dark(
+          src="@/assets/logos/Logo_Dark2.png"
+          alt="ProgrammierKlub-Maskottchen tippt fröhlich am Laptop"
+          width="1162"
+          height="1158"
+        )
 
 //- So funktioniert's
 section.section
@@ -55,7 +62,7 @@ section.section.section--secondary
     .grid.grid--sm-2.grid--lg-4
       WorkshopCard(v-for="workshop in workshops" :key="workshop.slug" :workshop="workshop")
     .text-center.more
-      NuxtLink.btn.btn--secondary(to="/workshops")
+      NuxtLink.btn(to="/workshops")
         | Alle Workshops ansehen
         AppIcon(name="arrow-right")
 
@@ -181,28 +188,53 @@ const faqs = [
 
 .hero__image {
   position: relative;
-  width: 100%;
+  width: 85%;
   max-width: 24rem;
-  margin-inline: auto;
+  margin: 1rem auto;
 }
 
-/* Versetzter Kreis hinter dem Maskottchen */
-.hero__image::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  border-radius: 999px;
-  background-color: color-mix(in srgb, var(--color-primary) 30%, transparent);
-  transform: translate(0.75rem, 0.75rem);
+@media (min-width: 768px) {
+  .hero__image {
+    width: 100%;
+  }
 }
 
-.hero__image img {
+/* Leicht schräges Rechteck mit hartem Schatten */
+.hero__frame {
+  padding: 8%;
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  background-color: var(--color-card);
+  box-shadow: var(--shadow-xl);
+  transform: rotate(-3deg);
+  transition: transform var(--transition-base);
+}
+
+.hero__image:hover .hero__frame {
+  transform: rotate(-1deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__frame {
+    transition: none;
+  }
+}
+
+.hero__frame img {
   width: 100%;
   height: auto;
-  border: 2px solid var(--color-border);
-  border-radius: 999px;
-  box-shadow: var(--shadow-xl);
+}
+
+.hero__image .hero__logo--dark {
+  display: none;
+}
+
+:global(.dark) .hero__image .hero__logo--light {
+  display: none;
+}
+
+:global(.dark) .hero__image .hero__logo--dark {
+  display: block;
 }
 
 .step {
