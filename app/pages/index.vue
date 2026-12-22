@@ -21,20 +21,7 @@ section.section--muted
           | Workshops entdecken
           AppIcon(name="arrow-right")
 
-    .hero__image
-      .hero__frame
-        img.hero__logo--light(
-          src="@/assets/logos/Logo.png"
-          alt="ProgrammierKlub-Maskottchen tippt fröhlich am Laptop"
-          width="1162"
-          height="1158"
-        )
-        img.hero__logo--dark(
-          src="@/assets/logos/Logo_Dark2.png"
-          alt="ProgrammierKlub-Maskottchen tippt fröhlich am Laptop"
-          width="1162"
-          height="1158"
-        )
+    HeroMascot
 
 //- So funktioniert's
 section.section
@@ -187,57 +174,6 @@ const faqs = [
 
 .hero__lead {
   max-width: 32rem;
-}
-
-.hero__image {
-  position: relative;
-  width: 85%;
-  max-width: 24rem;
-  margin: 1rem auto;
-}
-
-@media (min-width: 768px) {
-  .hero__image {
-    width: 100%;
-  }
-}
-
-/* Leicht schräges Rechteck mit hartem Schatten */
-.hero__frame {
-  padding: 8%;
-  border: 2px solid var(--color-border);
-  border-radius: var(--radius-xl);
-  background-color: var(--color-card);
-  box-shadow: var(--shadow-xl);
-  transform: rotate(-3deg);
-  transition: transform var(--transition-base);
-}
-
-.hero__image:hover .hero__frame {
-  transform: rotate(-1deg);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .hero__frame {
-    transition: none;
-  }
-}
-
-.hero__frame img {
-  width: 100%;
-  height: auto;
-}
-
-.hero__image .hero__logo--dark {
-  display: none;
-}
-
-:global(.dark) .hero__image .hero__logo--light {
-  display: none;
-}
-
-:global(.dark) .hero__image .hero__logo--dark {
-  display: block;
 }
 
 .step {

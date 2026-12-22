@@ -148,7 +148,7 @@ onBeforeUnmount(() => {
   border: 0;
   border-radius: var(--radius-md);
   background: none;
-  cursor: pointer;
+  cursor: var(--cursor-pointer);
   opacity: 0.7;
   transition: opacity var(--transition-fast);
 }

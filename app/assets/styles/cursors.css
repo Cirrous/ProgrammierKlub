@@ -1,0 +1,18 @@
+/* Eigener Mauszeiger für die ganze Seite, Hand für alles Klickbare */
+html {
+  cursor: var(--cursor-default);
+}
+
+a,
+button,
+summary,
+select,
+label[for] {
+  cursor: var(--cursor-pointer);
+}
+
+/* In Textfeldern bleibt der normale Text-Cursor */
+input:not([type="checkbox"]):not([type="radio"]),
+textarea {
+  cursor: text;
+}

@@ -64,7 +64,7 @@
   border-radius: var(--radius-sm);
   background-color: var(--color-input);
   box-shadow: var(--shadow-sm);
-  cursor: pointer;
+  cursor: var(--cursor-pointer);
 }
 
 /* Häkchen als gedrehte Ecke */

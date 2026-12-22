@@ -121,6 +121,10 @@
   --container-width: 72rem;
   --header-height: 4.5rem;
 
+  /* Eigene Mauszeiger (SVGs in public/cursors/), Zahlen = Klickpunkt in Pixeln */
+  --cursor-default: url("/cursors/arrow.svg") 5 5, auto;
+  --cursor-pointer: url("/cursors/hand.svg") 10 2, pointer;
+
   --transition-fast: 150ms ease;
   --transition-base: 300ms ease;
 

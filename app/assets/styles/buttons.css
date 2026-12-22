@@ -13,7 +13,7 @@
   font-size: 0.875rem;
   font-weight: 600;
   white-space: nowrap;
-  cursor: pointer;
+  cursor: var(--cursor-pointer);
   background-color: var(--color-primary);
   color: var(--color-primary-foreground);
   transition:

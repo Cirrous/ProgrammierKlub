@@ -46,9 +46,16 @@ const year = new Date().getFullYear();
   padding-block: 3rem;
 }
 
-@media (min-width: 768px) {
+/* Zwei Spalten auf Tablets, vier erst ab 1024px – sonst passt die E-Mail-Adresse nicht */
+@media (min-width: 640px) {
   .site-footer__grid {
-    grid-template-columns: 1.3fr 1fr 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .site-footer__grid {
+    grid-template-columns: 1.3fr 1fr 1fr 1.2fr;
   }
 }
 

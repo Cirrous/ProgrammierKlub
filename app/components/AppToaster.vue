@@ -57,7 +57,7 @@ const { toasts, dismiss } = useToast();
   padding: 0.125rem;
   border: 0;
   background: none;
-  cursor: pointer;
+  cursor: var(--cursor-pointer);
   opacity: 0.6;
 }
 
