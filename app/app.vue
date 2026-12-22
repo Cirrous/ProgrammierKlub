@@ -1,24 +1,22 @@
 <template lang="pug">
-    Header
-    div.test
-      img(src="assets/under-construction.jpg")
-    p Chris muss die Website noch fertig programmieren :)
-    NuxtLayout
-      NuxtPage
-
+.app
+  Header
+  main.app__main
+    NuxtPage
+  SiteFooter
+  AppToaster
 </template>
 
-<style>
-.test {
-  display: flex;
-}
-img {
-  margin: 20px auto;
-  width: 90vw;
-  max-width: 400px;
-}
+<script setup lang="ts">
+useHead({
+  titleTemplate: (title) =>
+    title
+      ? `${title} · ${siteConfig.name}`
+      : `${siteConfig.name} – Programmier-Workshops für Kinder & Jugendliche`,
+});
 
-p {
-  text-align: center;
-}
-</style>
+useSeoMeta({
+  description:
+    "Der ProgrammierKlub bietet kostenlose Programmier-Workshops für Kinder und Jugendliche von 7 bis 17 Jahren. Jetzt Workshop entdecken und Ticket über Pretix sichern.",
+});
+</script>

@@ -1,0 +1,42 @@
+.badge {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 0.25rem;
+  width: fit-content;
+  padding: 0.125rem 0.5rem;
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-primary);
+  color: var(--color-primary-foreground);
+  box-shadow: var(--shadow-sm);
+  font-family: var(--font-head);
+  font-size: 0.75rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.badge .app-icon {
+  width: 0.75rem;
+  height: 0.75rem;
+}
+
+.badge--secondary {
+  background-color: var(--color-secondary);
+  color: var(--color-secondary-foreground);
+}
+
+.badge--outline {
+  background-color: transparent;
+  color: var(--color-foreground);
+}
+
+.badge--lg {
+  padding: 0.25rem 0.625rem;
+  font-size: 0.875rem;
+}
+
+.badge--lg .app-icon {
+  width: 0.875rem;
+  height: 0.875rem;
+}

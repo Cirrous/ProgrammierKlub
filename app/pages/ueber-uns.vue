@@ -1,0 +1,108 @@
+<template lang="pug">
+PageHero(title="Über uns" size="md")
+  | {{ siteConfig.name }} bringt Kindern und Jugendlichen das Programmieren näher – kostenlos,
+  | praxisnah und mit jeder Menge Spaß.
+
+section.section
+  .container.container--sm
+    h2.title-md.mission__title Unsere Mission
+    .stack.text-muted
+      p
+        | Programmieren gehört heute zu den wichtigsten Zukunftskompetenzen – trotzdem haben
+        | längst nicht alle Kinder und Jugendlichen die Möglichkeit, es kennenzulernen. Genau
+        | hier setzt der {{ siteConfig.name }} an: Wir bieten kostenlose Workshops für alle von
+        | {{ siteConfig.ageRange.min }} bis {{ siteConfig.ageRange.max }} Jahren, unabhängig von
+        | Vorwissen oder Ausstattung zuhause.
+      p
+        | Unser Team besteht aus ehrenamtlichen Mentor:innen mit Erfahrung in der
+        | Softwareentwicklung, die ihr Wissen weitergeben möchten. In kleinen Gruppen und mit
+        | praxisnahen Projekten – vom ersten Scratch-Spiel bis zur eigenen Website – begleiten
+        | wir Kinder und Jugendliche bei ihren ersten Schritten im Code.
+
+section.section.section--muted.section--bordered
+  .container
+    .section-head
+      h2.title-md Wofür wir stehen
+    .grid.grid--sm-2
+      .panel.value(v-for="value in values" :key="value.title")
+        span.icon-circle
+          AppIcon.icon-lg(:name="value.icon")
+        div
+          h3.value__title {{ value.title }}
+          p.text-sm.text-muted {{ value.description }}
+
+section.section
+  .container.container--sm.text-center
+    AppIcon.icon-3xl.text-primary.mx-auto.mentor__icon(name="users")
+    h2.title-md Mach mit als Mentor:in
+    p.text-muted.mentor__text
+      | Du hast Erfahrung im Programmieren und Lust, dein Wissen an die nächste Generation
+      | weiterzugeben? Wir freuen uns immer über neue ehrenamtliche Mentor:innen.
+    NuxtLink.btn.btn--lg.mentor__button(to="/kontakt") Kontakt aufnehmen
+</template>
+
+<script setup lang="ts">
+import type { IconName } from "~/utils/icons";
+
+useSeoMeta({
+  title: "Über uns",
+  description:
+    "Der ProgrammierKlub ermöglicht Kindern und Jugendlichen einen kostenlosen, niedrigschwelligen Einstieg ins Programmieren – ehrenamtlich und mit viel Freude an der Wissensvermittlung.",
+});
+
+const values: { title: string; description: string; icon: IconName }[] = [
+  {
+    title: "Zugänglich für alle",
+    description:
+      "Kostenlose Workshops ohne Vorkenntnisse, damit finanzielle oder technische Hürden niemanden ausschließen.",
+    icon: "heart-handshake",
+  },
+  {
+    title: "Kindgerecht vermittelt",
+    description:
+      "Wir erklären Konzepte altersgerecht, mit viel Geduld und ohne erhobenen Zeigefinger.",
+    icon: "lightbulb",
+  },
+  {
+    title: "Sicher & betreut",
+    description:
+      "Kleine Gruppen und feste Ansprechpersonen sorgen für eine geschützte Lernumgebung.",
+    icon: "shield-check",
+  },
+  {
+    title: "Vom Fach",
+    description:
+      "Unsere Mentor:innen bringen echte Praxiserfahrung aus der Softwareentwicklung mit.",
+    icon: "graduation-cap",
+  },
+];
+</script>
+
+<style scoped>
+.mission__title {
+  margin-bottom: 1rem;
+}
+
+.value {
+  display: flex;
+  gap: 1rem;
+}
+
+.value__title {
+  margin-bottom: 0.25rem;
+  font-size: 1rem;
+}
+
+.mentor__icon {
+  margin-bottom: 1rem;
+}
+
+.mentor__text {
+  max-width: 36rem;
+  margin: 0.75rem auto 0;
+}
+
+.mentor__button {
+  margin-top: 1.5rem;
+}
+</style>

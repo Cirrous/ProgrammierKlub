@@ -1,0 +1,110 @@
+.title-xl,
+.title-lg,
+.title-md,
+.title-sm {
+  font-family: var(--font-head);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.title-xl {
+  font-size: 2.25rem;
+  line-height: 1.15;
+}
+
+.title-lg {
+  font-size: 1.875rem;
+  line-height: 1.2;
+}
+
+.title-md {
+  font-size: 1.5rem;
+  line-height: 1.3;
+}
+
+.title-sm {
+  font-size: 1.125rem;
+  line-height: 1.4;
+  letter-spacing: normal;
+}
+
+@media (min-width: 640px) {
+  .title-xl {
+    font-size: 3rem;
+  }
+
+  .title-lg--grow {
+    font-size: 2.25rem;
+  }
+}
+
+.lead {
+  font-size: 1.125rem;
+  color: var(--color-muted-foreground);
+}
+
+.text-sm {
+  font-size: 0.875rem;
+}
+
+.text-xs {
+  font-size: 0.75rem;
+}
+
+.text-muted {
+  color: var(--color-muted-foreground);
+}
+
+/* Leicht abgeschwächte Schrift auf farbigen Flächen (secondary/primary) */
+.text-soft {
+  color: color-mix(in srgb, currentColor 85%, transparent);
+}
+
+.text-primary {
+  color: var(--color-primary);
+}
+
+.text-center {
+  text-align: center;
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--color-primary);
+  text-underline-offset: 4px;
+}
+
+.link:hover {
+  text-decoration: underline;
+}
+
+.underline {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* Fließtext für Rechtstexte (Impressum, Datenschutz) */
+.legal {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  font-size: 0.875rem;
+  line-height: 1.65;
+  color: var(--color-muted-foreground);
+}
+
+.legal h2 {
+  margin-bottom: 0.5rem;
+  font-size: 1.125rem;
+  color: var(--color-foreground);
+}
+
+.legal a {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}

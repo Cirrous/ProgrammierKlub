@@ -1,0 +1,134 @@
+.app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.app__main {
+  flex: 1;
+}
+
+/* Containerbreiten (Standard: .container = 72rem, siehe utilities.css) */
+.container--sm {
+  max-width: 48rem;
+}
+
+.container--md {
+  max-width: 56rem;
+}
+
+.container--lg {
+  max-width: 64rem;
+}
+
+/* Sections */
+.section {
+  padding-block: 4rem;
+}
+
+.section--muted {
+  background-color: color-mix(in srgb, var(--color-muted) 60%, transparent);
+  border-bottom: 2px solid var(--color-border);
+}
+
+.section--bordered {
+  border-block: 2px solid var(--color-border);
+}
+
+.section--secondary {
+  background-color: var(--color-secondary);
+  color: var(--color-secondary-foreground);
+  border-block: 2px solid var(--color-border);
+}
+
+.section--primary {
+  background-color: var(--color-primary);
+  color: var(--color-primary-foreground);
+  border-top: 2px solid var(--color-border);
+}
+
+.section-head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 2.5rem;
+  text-align: center;
+}
+
+.section-head p {
+  max-width: 36rem;
+}
+
+/* Grids – einspaltig auf dem Handy, mehrspaltig ab Breakpoint */
+.grid {
+  display: grid;
+  gap: 1.5rem;
+}
+
+@media (min-width: 640px) {
+  .grid--sm-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .grid--sm-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .grid--lg-4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--stack-gap, 1rem);
+}
+
+.cluster {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--cluster-gap, 0.75rem);
+}
+
+/* Kasten mit Rand und hartem Schatten */
+.panel {
+  padding: 1.5rem;
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-card);
+  color: var(--color-card-foreground);
+  box-shadow: var(--shadow-md);
+}
+
+/* Runder Icon-Kreis */
+.icon-circle {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 2px solid var(--color-border);
+  border-radius: 999px;
+  background-color: var(--color-accent);
+  color: var(--color-accent-foreground);
+}
+
+.icon-circle--lg {
+  width: 3.5rem;
+  height: 3.5rem;
+}
+
+.icon-circle--primary {
+  background-color: var(--color-primary);
+  color: var(--color-primary-foreground);
+}
+
+.icon-circle--square {
+  border-radius: var(--radius-sm);
+}

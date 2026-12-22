@@ -1,0 +1,84 @@
+/*
+ * Accordion auf Basis von <details>/<summary> – ohne JavaScript.
+ * Gleiches name-Attribut an allen <details> = immer nur eines offen.
+ */
+.accordion {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  interpolate-size: allow-keywords;
+}
+
+.accordion__item {
+  overflow: hidden;
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-background);
+  box-shadow: var(--shadow-md);
+  transition: box-shadow 200ms ease;
+}
+
+.accordion__item:hover,
+.accordion__item[open] {
+  box-shadow: var(--shadow-sm);
+}
+
+.accordion__trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.75rem 1rem;
+  font-family: var(--font-head);
+  list-style: none;
+  cursor: pointer;
+  transition: background-color var(--transition-fast);
+}
+
+.accordion__trigger::-webkit-details-marker {
+  display: none;
+}
+
+.accordion__trigger:hover {
+  background-color: color-mix(in srgb, var(--color-muted) 50%, transparent);
+}
+
+.accordion__item[open] > .accordion__trigger {
+  background-color: color-mix(in srgb, var(--color-muted) 40%, transparent);
+}
+
+.accordion__icon {
+  color: var(--color-muted-foreground);
+  transition: transform 300ms cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+.accordion__item[open] .accordion__icon {
+  transform: rotate(180deg);
+}
+
+.accordion__content {
+  padding: 0.5rem 1rem 1rem;
+  background-color: var(--color-card);
+  font-size: 0.875rem;
+  color: var(--color-muted-foreground);
+}
+
+/* Auf- und Zuklappen animieren (Browser ohne Support klappen einfach ohne Animation) */
+.accordion__item::details-content {
+  height: 0;
+  overflow: hidden;
+  transition:
+    height 300ms cubic-bezier(0.32, 0.72, 0, 1),
+    content-visibility 300ms allow-discrete;
+}
+
+.accordion__item[open]::details-content {
+  height: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .accordion__item::details-content,
+  .accordion__icon {
+    transition: none;
+  }
+}

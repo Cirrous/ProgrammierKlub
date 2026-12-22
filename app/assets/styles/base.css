@@ -7,6 +7,13 @@
 
 html {
   font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Anker (#tickets, #scratch-einstieg …) nicht unter dem Sticky-Header verstecken */
+[id] {
+  scroll-margin-top: calc(var(--header-height) + 1.5rem);
 }
 
 body {
@@ -22,7 +29,21 @@ h3,
 h4,
 h5,
 h6 {
+  margin: 0;
   font-family: var(--font-head);
+}
+
+p,
+ul,
+ol,
+figure {
+  margin: 0;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
 }
 
 a {

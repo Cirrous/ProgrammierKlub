@@ -1,0 +1,105 @@
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.field__label {
+  font-family: var(--font-head);
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.field__description {
+  font-size: 0.875rem;
+  color: var(--color-muted-foreground);
+}
+
+.input,
+.textarea {
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-input);
+  color: var(--color-foreground);
+  box-shadow: var(--shadow-sm);
+  font: inherit;
+  font-size: 0.875rem;
+}
+
+.input {
+  height: 2.5rem;
+}
+
+.textarea {
+  min-height: 4rem;
+  resize: vertical;
+  field-sizing: content;
+}
+
+.input:focus-visible,
+.textarea:focus-visible,
+.checkbox:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.checkbox {
+  appearance: none;
+  display: grid;
+  flex-shrink: 0;
+  place-content: center;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin: 0.125rem 0 0;
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-input);
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+}
+
+/* Häkchen als gedrehte Ecke */
+.checkbox::after {
+  content: "";
+  width: 0.35rem;
+  height: 0.65rem;
+  border: solid var(--color-primary-foreground);
+  border-width: 0 2px 2px 0;
+  transform: translate(0, -1px) rotate(45deg);
+  opacity: 0;
+}
+
+.checkbox:checked {
+  background-color: var(--color-primary);
+}
+
+.checkbox:checked::after {
+  opacity: 1;
+}
+
+.form-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.form-check label {
+  font-size: 0.875rem;
+  line-height: 1.4;
+  color: var(--color-muted-foreground);
+}
+
+.form-check a {
+  color: var(--color-foreground);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}

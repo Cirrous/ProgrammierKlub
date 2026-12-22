@@ -33,4 +33,11 @@ export default defineNuxtConfig({
   },
 
   css: ["@/assets/styles/_main.css"],
+
+  vue: {
+    compilerOptions: {
+      // <pretix-widget> ist ein Web Component aus dem Pretix-Skript, keine Vue-Komponente
+      isCustomElement: (tag) => tag.startsWith("pretix-"),
+    },
+  },
 });

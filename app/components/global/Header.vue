@@ -7,11 +7,7 @@ header.site-header
       NuxtLink.nav-link(v-for="link in mainNav" :key="link.href" :to="link.href") {{ link.label }}
 
     NuxtLink.btn.show-md(to="/workshops#tickets")
-      svg.icon(xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true")
-        path(d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z")
-        path(d="M13 5v2")
-        path(d="M13 17v2")
-        path(d="M13 11v2")
+      AppIcon(name="ticket")
       | Tickets sichern
 
     button.btn.btn--outline.btn--icon.hide-md(
@@ -21,10 +17,7 @@ header.site-header
       :aria-expanded="isOpen"
       @click="open"
     )
-      svg.icon-lg(xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true")
-        path(d="M4 6h16")
-        path(d="M4 12h16")
-        path(d="M4 18h16")
+      AppIcon.icon-lg(name="menu")
 
   Teleport(to="body")
     Transition(name="sheet")
@@ -34,20 +27,14 @@ header.site-header
             #sheet-title
               Logo(@click="close")
             button.sheet__close(ref="closeButton" type="button" aria-label="Menü schließen" @click="close")
-              svg.icon(xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true")
-                path(d="M18 6 6 18")
-                path(d="m6 6 12 12")
+              AppIcon(name="x")
 
           nav.sheet__nav(aria-label="Hauptnavigation (mobil)")
             NuxtLink.nav-link.nav-link--lg(v-for="link in mainNav" :key="link.href" :to="link.href" @click="close") {{ link.label }}
 
           .sheet__footer
             NuxtLink.btn.btn--block(to="/workshops#tickets" @click="close")
-              svg.icon-sm(xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true")
-                path(d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z")
-                path(d="M13 5v2")
-                path(d="M13 17v2")
-                path(d="M13 11v2")
+              AppIcon.icon-sm(name="ticket")
               | Tickets sichern
 </template>
 

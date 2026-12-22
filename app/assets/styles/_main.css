@@ -1,5 +1,12 @@
 @import "./variables.css";
 @import "./base.css";
+@import "./typography.css";
+@import "./layout.css";
 @import "./buttons.css";
 @import "./nav.css";
+@import "./badge.css";
+@import "./card.css";
+@import "./form.css";
+@import "./accordion.css";
+@import "./alert.css";
 @import "./utilities.css";

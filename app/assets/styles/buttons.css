@@ -48,6 +48,20 @@
   color: var(--color-accent-foreground);
 }
 
+.btn--lg {
+  height: 2.75rem;
+  padding: 0 1.5rem;
+  font-size: 1rem;
+}
+
+@media (min-width: 1024px) {
+  .btn--lg {
+    height: 3.25rem;
+    padding: 0 2rem;
+    font-size: 1.125rem;
+  }
+}
+
 .btn--icon {
   width: 2.5rem;
   padding: 0;
