@@ -5,6 +5,33 @@ PageHero(title="Über uns" size="md")
 
 section.section
   .container.container--sm
+    .panel.motto
+      p.motto__label Unser Motto
+      h2.title-lg.title-lg--grow
+        span.text-primary Kreieren
+        |
+        | statt Konsumieren
+      p.text-muted
+        | Wir sind der Meinung: In unserer heutigen digitalen Welt sind Kinder und Jugendliche
+        | oft reine Konsumenten von Medien. Unsere Idee ist es, den Kindern die Möglichkeit zu
+        | geben, nicht nur zu konsumieren, sondern auch zu erschaffen und dabei eigene
+        | Fähigkeiten zu erwerben.
+
+section.section.team
+  .container
+    .section-head
+      h2.title-md Unser Team
+      p.text-muted Diese Mentor:innen begleiten euch durch die Workshops.
+    .grid.grid--sm-3
+      MentorCard(
+        v-for="(mentor, index) in mentors"
+        :key="mentor.name"
+        :mentor="mentor"
+        :color="avatarColors[index % avatarColors.length]"
+      )
+
+section.section.mission
+  .container.container--sm
     h2.title-md.mission__title Unsere Mission
     .stack.text-muted
       p
@@ -30,19 +57,6 @@ section.section.section--muted.section--bordered
         div
           h3.value__title {{ value.title }}
           p.text-sm.text-muted {{ value.description }}
-
-section.section.team
-  .container
-    .section-head
-      h2.title-md Unser Team
-      p.text-muted Diese Mentor:innen begleiten euch durch die Workshops.
-    .grid.grid--sm-3
-      MentorCard(
-        v-for="(mentor, index) in mentors"
-        :key="mentor.name"
-        :mentor="mentor"
-        :color="avatarColors[index % avatarColors.length]"
-      )
 
 section.section
   .container.container--sm.text-center
@@ -94,8 +108,39 @@ const values: { title: string; description: string; icon: IconName }[] = [
 </script>
 
 <style scoped>
-.team {
-  padding-bottom: 0;
+/* Team und Mission folgen direkt auf den vorherigen hellen Abschnitt,
+   dessen Abstand nach unten reicht schon */
+.team,
+.mission {
+  padding-top: 0;
+}
+
+.motto {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  padding: 2rem 1.5rem;
+  text-align: center;
+}
+
+@media (min-width: 640px) {
+  .motto {
+    padding: 2.5rem 3rem;
+  }
+}
+
+.motto__label {
+  padding: 0.125rem 0.75rem;
+  border: 2px solid var(--color-border);
+  border-radius: 999px;
+  background-color: var(--color-accent);
+  color: var(--color-accent-foreground);
+  font-family: var(--font-head);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
 }
 
 .mission__title {

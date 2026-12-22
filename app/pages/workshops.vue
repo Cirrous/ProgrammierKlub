@@ -1,17 +1,17 @@
 <template lang="pug">
 PageHero(title="Unsere Workshops")
-  | Vier Einstiege ins Programmieren für alle von {{ siteConfig.ageRange.min }} bis
-  | {{ siteConfig.ageRange.max }} Jahren – ganz ohne Kosten.
+  | Entdecke unsere vielfältigen IT-Workshops für Kinder und Jugendliche.
+  |
 
 section.section
   .container
     .grid.grid--sm-2.grid--lg-3
       WorkshopCard(v-for="workshop in workshops" :key="workshop.slug" :workshop="workshop" detailed)
 
-section#tickets.section.section--secondary.tickets
+section#tickets.section.section--primary.tickets
   .container.container--sm
     .section-head
-      span.icon-circle.icon-circle--lg.icon-circle--primary
+      span.icon-circle.icon-circle--lg
         AppIcon.icon-xl(name="ticket")
       h2.title-lg Tickets sichern
       p.text-soft

@@ -12,7 +12,7 @@ section.section--muted
         span.text-primary Spaß haben
       p.lead.hero__lead
         | {{ siteConfig.tagline }} von {{ siteConfig.ageRange.min }} bis {{ siteConfig.ageRange.max }}
-        | Jahren – vom ersten Scratch-Projekt bis zur eigenen Webseite.
+        | Jahren.
       .cluster
         NuxtLink.btn.btn--lg(to="/workshops#tickets")
           AppIcon(name="ticket")
@@ -169,10 +169,13 @@ const faqs = [
 </script>
 
 <style scoped>
+/* Hero füllt den Bildschirm unter dem Header (je 2px Rand oben und unten abgezogen) */
 .hero {
   display: grid;
+  align-content: center;
   align-items: center;
   gap: 2.5rem;
+  min-height: calc(100svh - var(--header-height) - 4px);
 }
 
 @media (min-width: 768px) {

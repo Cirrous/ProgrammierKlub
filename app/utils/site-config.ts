@@ -6,7 +6,7 @@ export const siteConfig = {
   name: "ProgrammierKlub",
   tagline: "Kostenlose Programmier-Workshops für Kinder & Jugendliche",
   description:
-    "Der ProgrammierKlub bietet kostenlose Programmier-Workshops für Kinder und Jugendliche von 7 bis 17 Jahren. Vom ersten Scratch-Projekt bis zur eigenen Web-App.",
+    "Der ProgrammierKlub bietet kostenlose Programmier-Workshops für Kinder und Jugendliche von 7 bis 17 Jahren.",
   url: "https://programmierklub.de",
   contactEmail: "kontakt@programmierklub.de",
   ageRange: { min: 7, max: 17 },

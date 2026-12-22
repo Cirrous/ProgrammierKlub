@@ -13,23 +13,22 @@ section.section
           :alt="`Außenansicht: ${location.name}`"
           loading="lazy"
         )
+        //- Ohne Foto: farbige Fläche, damit die Karten gleich aufgebaut sind
+        .location__image.location__image--placeholder(v-else aria-hidden="true")
+          AppIcon(name="map-pin")
         .location__head
-          span.icon-circle.icon-circle--primary
-            AppIcon.icon-lg(name="map-pin")
-          div
-            h2.title-sm {{ location.name }}
-            address.text-sm.text-muted
-              | {{ location.street }}
-              br
-              | {{ location.city }}
+          h2.title-sm {{ location.name }}
+          address.location__address.text-sm
+            AppIcon.text-primary(name="map-pin")
+            span {{ location.street }}, {{ location.city }}
 
         p.text-sm.text-muted {{ location.description }}
 
-        ul.location__facts.text-sm
-          li
+        ul.location__facts.text-sm(v-if="location.transit || location.accessibility")
+          li(v-if="location.transit")
             AppIcon.text-primary(name="bus")
             span {{ location.transit }}
-          li
+          li(v-if="location.accessibility")
             AppIcon.text-primary(name="accessibility")
             span {{ location.accessibility }}
 
@@ -41,12 +40,12 @@ section.section
             | Webseite
             AppIcon(name="external-link")
 
-section.section.section--secondary.location-cta
+section.section.section--primary.location-cta
   .container.container--sm.stack.text-center
     h2.title-lg Ort gefunden?
     p.text-soft
       | Dann sucht euch jetzt einen Termin aus – die Tickets sind kostenlos.
-    NuxtLink.btn.btn--lg(to="/workshops#tickets")
+    NuxtLink.btn.btn--lg.btn--secondary(to="/workshops#tickets")
       AppIcon(name="ticket")
       | Tickets sichern
 </template>
@@ -69,16 +68,20 @@ useSeoMeta({
 
 .location__head {
   display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+}
+
+/* Adresszeile im gleichen Stil wie Anreise und Barrierefreiheit */
+.location__address {
+  display: flex;
   align-items: flex-start;
-  gap: 1rem;
-}
-
-.location__head h2 {
-  margin-bottom: 0.25rem;
-}
-
-.location__head address {
+  gap: 0.5rem;
   font-style: normal;
+}
+
+.location__address .app-icon {
+  margin-top: 0.125rem;
 }
 
 .location__facts {
@@ -108,6 +111,19 @@ useSeoMeta({
   margin: -1.5rem -1.5rem 0;
   border-bottom: 2px solid var(--color-border);
   object-fit: cover;
+}
+
+.location__image--placeholder {
+  display: grid;
+  place-items: center;
+  background-color: var(--color-accent);
+  color: var(--color-accent-foreground);
+}
+
+.location__image--placeholder .app-icon {
+  width: 3.5rem;
+  height: 3.5rem;
+  stroke-width: 1.5;
 }
 
 .location__links {
