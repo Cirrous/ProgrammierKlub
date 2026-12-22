@@ -4,10 +4,11 @@ article.panel.mentor
   span.mentor__avatar.mentor__avatar--initials(v-else :class="`mentor__avatar--${color}`" aria-hidden="true")
     | {{ mentor.name.charAt(0) }}
   h3.title-sm {{ mentor.name }}
-  p.mentor__role {{ mentor.role }}
   p.text-sm.text-muted {{ mentor.bio }}
-  .cluster.mentor__topics(v-if="mentor.topics.length")
-    span.badge.badge--outline(v-for="topic in mentor.topics" :key="topic") {{ topic }}
+  figure.mentor__quote(v-if="mentor.quote")
+    blockquote(:lang="mentor.quote.lang")
+      p „{{ mentor.quote.text }}“
+    figcaption – {{ mentor.quote.author }}
 </template>
 
 <script setup lang="ts">
@@ -63,17 +64,28 @@ withDefaults(defineProps<{ mentor: Mentor; color?: "primary" | "secondary" | "ac
   color: var(--color-accent-foreground);
 }
 
-.mentor__role {
-  font-family: var(--font-head);
-  font-size: 0.875rem;
-  font-weight: 500;
-  color: var(--color-primary);
+/* Zitat unten in der Karte, abgesetzt durch eine Linie */
+.mentor__quote {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  width: 100%;
+  margin: auto 0 0;
+  padding-top: 0.875rem;
+  border-top: 2px dashed color-mix(in srgb, var(--color-border) 25%, transparent);
 }
 
-.mentor__topics {
-  --cluster-gap: 0.5rem;
-  justify-content: center;
-  margin-top: auto;
-  padding-top: 0.5rem;
+.mentor__quote blockquote {
+  margin: 0;
+  font-size: 0.875rem;
+  font-style: italic;
+  color: var(--color-foreground);
+}
+
+.mentor__quote figcaption {
+  font-family: var(--font-head);
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--color-primary);
 }
 </style>

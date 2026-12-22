@@ -1,35 +1,48 @@
+import bruno from "~/assets/mentors/bruno.jpg";
+import christian from "~/assets/mentors/christian.jpg";
+import emilija from "~/assets/mentors/emilija.jpg";
+
 /**
  * Mentor:innen für die "Über uns"-Seite.
  *
- * PLATZHALTER: Rolle, Text und Themen vor dem Livegang ausfüllen.
+ * PLATZHALTER: Texte vor dem Livegang ausfüllen.
  * Für ein Foto: Bild in assets/mentors/ ablegen, oben importieren und bei
  * "image" eintragen – ohne Foto werden die Initialen angezeigt.
  */
 export type Mentor = {
   name: string;
-  role: string;
   bio: string;
-  topics: string[];
+  /** Lieblingszitat – ohne Angabe wird der Bereich ausgeblendet */
+  quote?: {
+    text: string;
+    author: string;
+    /** Sprache des Zitats, z. B. "en" für englische Zitate (für Screenreader) */
+    lang?: string;
+  };
   image?: string;
 };
 
 export const mentors: Mentor[] = [
   {
     name: "Christian",
-    role: "[PLATZHALTER: Rolle, z. B. Webentwicklung]",
-    bio: "[PLATZHALTER: Zwei, drei Sätze – was macht Christian beruflich und was gefällt am Unterrichten?]",
-    topics: ["[PLATZHALTER: Thema]"],
+    bio: "Linux-Fanatiker und Dozent an der HTW. Spielt in seiner Freizeit gerne Retro-Games auf seinem Anbernic RG35XXSP.",
+    quote: {
+      text: "If you love life, don't waste time, for time is what life is made up of.",
+      author: "Bruce Lee",
+      lang: "en",
+    },
+    image: christian,
   },
   {
     name: "Emilija",
-    role: "[PLATZHALTER: Rolle, z. B. Python & Daten]",
     bio: "[PLATZHALTER: Zwei, drei Sätze – was macht Emilija beruflich und was gefällt am Unterrichten?]",
-    topics: ["[PLATZHALTER: Thema]"],
+    // quote: { text: "…", author: "…" },
+    image: emilija,
   },
   {
     name: "Bruno",
-    role: "[PLATZHALTER: Rolle, z. B. Robotik & Hardware]",
     bio: "[PLATZHALTER: Zwei, drei Sätze – was macht Bruno beruflich und was gefällt am Unterrichten?]",
-    topics: ["[PLATZHALTER: Thema]"],
+    // quote: { text: "…", author: "…" },
+    image: bruno,
   },
 ];
