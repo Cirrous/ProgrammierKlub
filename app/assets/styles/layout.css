@@ -8,16 +8,17 @@
   flex: 1;
 }
 
-/* Containerbreiten (Standard: .container = 72rem, siehe utilities.css) */
-.container--sm {
+/* Containerbreiten (Standard: .container = 72rem, siehe utilities.css).
+   Doppelte Klasse, damit .container aus utilities.css sie nicht überschreibt. */
+.container.container--sm {
   max-width: 48rem;
 }
 
-.container--md {
+.container.container--md {
   max-width: 56rem;
 }
 
-.container--lg {
+.container.container--lg {
   max-width: 64rem;
 }
 

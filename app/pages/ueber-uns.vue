@@ -31,6 +31,19 @@ section.section.section--muted.section--bordered
           h3.value__title {{ value.title }}
           p.text-sm.text-muted {{ value.description }}
 
+section.section.team
+  .container
+    .section-head
+      h2.title-md Unser Team
+      p.text-muted Diese Mentor:innen begleiten euch durch die Workshops.
+    .grid.grid--sm-3
+      MentorCard(
+        v-for="(mentor, index) in mentors"
+        :key="mentor.name"
+        :mentor="mentor"
+        :color="avatarColors[index % avatarColors.length]"
+      )
+
 section.section
   .container.container--sm.text-center
     AppIcon.icon-3xl.text-primary.mx-auto.mentor__icon(name="users")
@@ -49,6 +62,8 @@ useSeoMeta({
   description:
     "Der ProgrammierKlub ermöglicht Kindern und Jugendlichen einen kostenlosen, niedrigschwelligen Einstieg ins Programmieren – ehrenamtlich und mit viel Freude an der Wissensvermittlung.",
 });
+
+const avatarColors = ["primary", "secondary", "accent"] as const;
 
 const values: { title: string; description: string; icon: IconName }[] = [
   {
@@ -79,6 +94,10 @@ const values: { title: string; description: string; icon: IconName }[] = [
 </script>
 
 <style scoped>
+.team {
+  padding-bottom: 0;
+}
+
 .mission__title {
   margin-bottom: 1rem;
 }

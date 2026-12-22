@@ -8,8 +8,7 @@ export const siteConfig = {
   description:
     "Der ProgrammierKlub bietet kostenlose Programmier-Workshops für Kinder und Jugendliche von 7 bis 17 Jahren. Vom ersten Scratch-Projekt bis zur eigenen Web-App.",
   url: "https://programmierklub.de",
-  // PLATZHALTER: echte Kontaktadresse eintragen.
-  contactEmail: "info@programmierklub.de",
+  contactEmail: "kontakt@programmierklub.de",
   ageRange: { min: 7, max: 17 },
 
   // PLATZHALTER: Organizer-Slug aus eurem Pretix-Konto. Ohne Event-Slug zeigt
